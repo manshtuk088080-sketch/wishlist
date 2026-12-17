@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Вишлист Андрея</title>
+<meta name="claude:search" content="Личный вишлист в стиле Ohmywishes: тёмная страница с профилем и сеткой карточек подарков, где фото можно листать прямо в карточке. Друзья сортируют желания по цене, цвету и типу, открывают карточку со ссылкой на магазин и бронируют подарок сообщением в Telegram. Забронированные подарки отмечены замком.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#000;--card:#1c1c1e;--card2:#2c2c2e;--ink:#fff;--mute:#9a9aa0;--blue:#0a3cff;--line:#2c2c2e}
+:root[data-theme=light]{color-scheme:light;--bg:#f2f2f4;--card:#fff;--card2:#e7e7ea;--ink:#0b0b0c;--mute:#6b6b72;--line:#dcdce0}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Manrope,system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;cursor:pointer;border:0;color:inherit}
+button:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{padding:28px 0 8px}
+.top{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.ava{width:clamp(88px,22vw,140px);aspect-ratio:1;border-radius:50%;background:linear-gradient(135deg,#0a3cff,#7b2bff);display:grid;place-items:center;font-weight:800;font-size:clamp(32px,8vw,52px);color:#fff;flex:none;overflow:hidden}
+.ava img{width:100%;height:100%;object-fit:cover;display:block}
+h1{margin:0;font-size:clamp(34px,7vw,56px);line-height:1.05;font-weight:800;letter-spacing:-.02em;overflow-wrap:anywhere}
+.sub{color:var(--mute);margin:6px 0 14px}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+.pill{min-height:44px;padding:0 18px;border-radius:999px;background:var(--card2);font-weight:700;display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink)}
+.pill.blue{background:var(--blue);color:#fff}
+.pill.blue{background:linear-gradient(100deg,#8fd400,#c6ff00,#efff9e,#a8f000,#6fc400,#8fd400);background-size:300% 100%;animation:shine 5s linear infinite;color:#0b0b0c;box-shadow:0 0 18px rgba(198,255,0,.45)}
+@keyframes shine{to{background-position:300% 0}}
+#share{background:linear-gradient(100deg,#0d0d0d 0%,#2a2a2a 30%,#8c8c8c 44%,#f2f2f2 50%,#8c8c8c 56%,#2a2a2a 70%,#0d0d0d 100%);background-size:300% 100%;animation:shine 4s linear infinite;color:#fff;text-shadow:0 0 4px rgba(0,0,0,.9),0 0 1px #000;box-shadow:inset 0 0 0 1px #555}
+
+header{position:relative}
+.ug{position:absolute;top:-10px;right:-10px;width:clamp(120px,19vw,205px);aspect-ratio:2016/1832;object-fit:cover;pointer-events:none;-webkit-mask-image:radial-gradient(ellipse 72% 72% at 50% 48%,#000 52%,transparent 78%);mask-image:radial-gradient(ellipse 72% 72% at 50% 48%,#000 52%,transparent 78%);opacity:.95}
+@media(max-width:600px){.ug{top:-4px;right:-8px;width:130px}.top{padding-right:100px}}
+</style>
+<header class="wrap">
+  <img class="ug" src="img/cover.jpg" alt="">
+
+  <div class="top">
+    <div class="ava"><img src="img/avatar.jpg" alt="Андрей"></div>
+    <div>
+      <h1>Андрей</h1>
+      <p class="sub">@manshtuk</p>
+      <div class="btns">
+        <a class="pill blue" href="https://t.me/manshtuk">Написать в Telegram</a>
+        <button class="pill" id="share">Поделиться</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<style>
+.bar{display:flex;align-items:end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:28px 0 14px}
+h2{margin:0;font-size:clamp(30px,6vw,44px);line-height:1.05;font-weight:800}
+h2 span{color:var(--mute);margin-left:10px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tab{min-height:44px;padding:0 16px;border-radius:999px;background:var(--card);font-weight:700;color:var(--mute)}
+.tab[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+select{font:inherit;font-weight:700;min-height:44px;padding:0 14px;border-radius:999px;background:var(--card);color:var(--ink);border:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,160px),1fr));gap:12px;padding-bottom:40px}
+@media(min-width:700px){.grid{grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}}
+.card{background:var(--card);border-radius:22px;overflow:hidden;text-align:left;padding:0;display:flex;flex-direction:column;cursor:pointer;transition:transform .2s ease,box-shadow .2s ease;position:relative}
+.card:hover,.card:focus-visible{transform:scale(1.03);box-shadow:0 10px 28px rgba(0,0,0,.35);z-index:1}
+.card:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.gal{position:absolute;inset:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.gal::-webkit-scrollbar{display:none}
+.ph .gal img{position:static;flex:0 0 100%;width:100%;height:100%;object-fit:cover;scroll-snap-align:start}
+.dots{position:absolute;left:0;right:0;bottom:8px;display:flex;justify-content:center;gap:5px;pointer-events:none;z-index:1}
+.dots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.5);box-shadow:0 0 2px rgba(0,0,0,.5)}
+.dots i.on{background:#fff}
+.nav{position:absolute;top:50%;transform:translateY(-50%);width:36px;height:36px;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;font-size:20px;line-height:1;display:grid;place-items:center;z-index:2;opacity:0;transition:opacity .15s}
+.nav.l{left:8px}.nav.r{right:8px}
+.ph:hover .nav,.nav:focus-visible{opacity:1}
+@media(hover:none){.card .nav{display:none}}
+.grp{grid-column:1/-1;font-weight:800;font-size:22px;margin:14px 0 0;display:flex;align-items:center;gap:10px}
+.grp:first-child{margin-top:0}
+.sw{width:16px;height:16px;border-radius:50%;border:1px solid var(--line);flex:none}
+.grp small{color:var(--mute);font-weight:700;font-size:15px}
+.ph{position:relative;aspect-ratio:4/5;background:var(--card2);display:grid;place-items:center;color:var(--mute);font-size:44px;font-weight:800}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.lock{position:absolute;inset:0;background:rgba(0,0,0,.55);display:grid;place-content:center;justify-items:center;gap:6px;color:#fff;font-size:14px;font-weight:700;text-align:center;padding:10px}
+.lock svg{width:34px;height:34px}
+.meta{padding:12px 14px 16px}
+.name{font-weight:700;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.price{font-weight:800;font-size:18px;margin-top:4px}
+.empty{grid-column:1/-1;padding:40px 0;color:var(--mute);text-align:center}
+.note{color:var(--mute);font-size:13px;margin:0 0 10px}
+</style>
+<main class="wrap">
+  <div class="bar">
+    <h2>Все желания<span id="cnt"></span></h2>
+    <div class="tabs">
+      <button class="tab" data-f="all" aria-pressed="true">Все</button>
+      <button class="tab" data-f="free" aria-pressed="false">Свободные</button>
+      <button class="tab" data-f="taken" aria-pressed="false">Уже дарят</button>
+      <select id="sort" aria-label="Сортировка">
+        <option value="def">По порядку</option>
+        <option value="up">Сначала дешевле</option>
+        <option value="down">Сначала дороже</option>
+        <option value="color">По цвету</option>
+        <option value="type">По типу</option>
+      </select>
+    </div>
+  </div>
+  <p class="note" id="sample">Примеры карточек — заменю на твои товары</p>
+  <div class="grid" id="grid"></div>
+</main>
+
+<style>
+.dlg{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;align-items:end;justify-content:center;z-index:9}
+.dlg.on{display:flex}
+@media(min-width:700px){.dlg{align-items:center}}
+.box{background:var(--card);width:min(100%,520px);max-height:92vh;overflow:auto;border-radius:26px 26px 0 0;padding:0 0 20px}
+@media(min-width:700px){.box{border-radius:26px}}
+.box .ph{aspect-ratio:1;overflow:hidden}
+.box .nav{opacity:1;width:44px;height:44px}
+.bd{padding:18px 20px 0}
+.bd h3{margin:0;font-size:24px;line-height:1.2}
+.bd .price{font-size:26px;margin:6px 0 10px}
+.bd p{color:var(--mute);margin:0 0 16px;white-space:pre-line}
+.acts{display:grid;gap:8px}
+.acts .pill{justify-content:center;width:100%}
+.x{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;background:rgba(0,0,0,.6);color:#fff;font-size:22px;z-index:2}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:999px;font-weight:700;opacity:0;transition:opacity .2s;pointer-events:none;z-index:10}
+.toast.on{opacity:1}
+</style>
+<div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dt">
+  <div class="box">
+    <div class="ph" id="dph" style="position:relative"><button class="x" id="close" aria-label="Закрыть">×</button></div>
+    <div class="bd">
+      <h3 id="dt"></h3>
+      <div class="price" id="dp"></div>
+      <p id="dn"></p>
+      <div class="acts" id="da"></div>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+{
+// Данные вишлиста. imgs — фото (листаются), c — цвет, k — тип. taken:true — подарок уже забронирован.
+const ITEMS=[
+  {t:"Умные очки Ray-Ban Meta Wayfarer Gen 2",p:41373,imgs:["img/01-1.jpg"],c:"чёрный",k:"Аксессуары",url:"https://market.yandex.ru/card/umnyye-ochki-ray-ban-wayfarer-gen-2-razmer-50-22-150-linzy-g-15-green-oprava-shiny-black/4750541678",note:"Размер 50-22-150, линзы G-15 Green, оправа Shiny Black",taken:false},
+  {t:"Часы Jaguar Acamar J964/3",p:42640,imgs:["img/02-1.jpg","img/02-2.jpg"],c:"зелёный",k:"Аксессуары",url:"https://www.timeavenue.ru/watches/jaguar/acamar/jaguar-acamar-j964-3/",note:"Зелёный циферблат, стальной браслет, 40 мм, кварц, сапфировое стекло",taken:false},
+  {t:"Трусы «Ювелир» Питерский Щит",p:4000,imgs:["img/03-1.jpg","img/03-2.jpg","img/03-3.jpg","img/03-4.jpg","img/03-5.jpg","img/03-6.jpg"],c:"красный",k:"Бельё",url:"https://www.spbshield.ru/product/trusy-yuvelir-2/",note:"Размер L. Свободные, в полоску, чёрные и красные, 100% хлопок",taken:false},
+  {t:"Свитер «Литейный» Питерский Щит",p:8000,imgs:["img/04-1.jpg","img/04-2.jpg","img/04-3.jpg","img/04-4.jpg"],c:"коричневый",k:"Свитеры и свитшоты",url:"https://www.spbshield.ru/product/sviter-litejnyj-2-2/",note:"Размер L. Коричневый, 100% хлопок",taken:false},
+  {t:"Утеплённые брюки «База» Питерский Щит",p:6500,imgs:["img/05-1.jpg","img/05-2.jpg","img/05-3.jpg"],c:"синий",k:"Брюки и шорты",url:"https://www.spbshield.ru/product/uteplennye-bryuki-baza-3/",note:"Размер L. Тёмно-синие, 70% хлопок, 30% полиэстер",taken:false},
+  {t:"Пуховик «Лавина» Питерский Щит",p:35000,imgs:["img/06-1.jpg","img/06-2.jpg","img/06-3.jpg","img/06-4.jpg","img/06-5.jpg","img/06-6.jpg"],c:"чёрный",k:"Верхняя одежда",url:"https://www.spbshield.ru/product/puhovik-lavina/",note:"Размер L. Чёрный, гусиный пух 700FP, нейлон рипстоп",taken:false},
+  {t:"Шапка «Шрифт» Питерский Щит",p:3500,imgs:["img/07-1.jpg"],c:"бежевый",k:"Аксессуары",url:"https://www.spbshield.ru/product/shapka-shrift-3/",note:"Бежевая с коричневым логотипом, 100% акрил",taken:false},
+  {t:"Шорты Longlength Drift Naipache",p:5490,imgs:["img/08-1.jpg"],c:"чёрный",k:"Брюки и шорты",url:"https://naipache.com/men/shorts/tproduct/1234984911-310762292262-shorti-longlength-drift",note:"Размер L — берите именно его. Чёрные, 100% хлопок 400 г/м², оверсайз",taken:false},
+  {t:"Свитшот Young Psycho Naipache",p:8990,imgs:["img/09-1.jpg"],c:"серый",k:"Свитеры и свитшоты",url:"https://naipache.com/men/hoodies/tproduct/1234941256-343897869332-svitshot-young-psycho",note:"Размер L — берите именно его. Серый с принтом, 100% хлопок, оверсайз. Продаётся по предзаказу",taken:false},
+  {t:"Свитер Lacoste на молнии",p:27990,imgs:["img/10-1.jpg"],c:"белый",k:"Свитеры и свитшоты",url:"https://www.lamoda.ru/p/mp002xm0bzua/clothes-lacoste-sviter/",note:"Размер L (по сетке Lacoste обычно это 5). Молочно-белый, 100% шерсть, воротник-стойка с молнией. Эксклюзив Lamoda",taken:false},
+  {t:"Парфюм Flavia Burning Oud Desire",p:7999,imgs:["img/11-1.jpg"],c:"",k:"Парфюм",url:"https://rivegauche.ru/product/sterling-parfums-flavia-dominant-collections-burning-oud-desire-eau-de-parfum",note:"Парфюмерная вода, 100 мл. Малина, шафран, жасмин, кожа, амбра",taken:false},
+  {t:"Парфюм Tom Ford Ombré Leather",p:24300,imgs:["img/12-1.jpg"],c:"",k:"Парфюм",url:"https://goldapple.ru/26375200002-ombre-leather",note:"Парфюмерная вода. Золотое Яблоко",taken:false},
+  {t:"Парфюм Jardin de Parfums White Essentials 23 Voyage",p:13923,imgs:["img/13-1.jpg"],c:"",k:"Парфюм",url:"https://goldapple.ru/26301300003-white-essentials-voyage",note:"Парфюмерная вода. Золотое Яблоко",taken:false},
+  {t:"Парфюм Tiziana Terenzi Kirkè Extrait",p:19250,imgs:["img/14-1.jpg"],c:"",k:"Парфюм",url:"https://goldapple.ru/19000344512-kirke-extrait",note:"Экстракт духов. Золотое Яблоко",taken:false},
+  {t:"Гейнер Optimum Nutrition Serious Mass",p:12126,imgs:["img/15-1.jpg"],c:"",k:"Спортпит",url:"https://www.optimumnutrition.ru/catalog/recovery/gainer/serious-mass/",note:"Вкус банан, 2,72 кг (8 порций)",taken:false},
+  {t:"Трусы-боксеры Lacoste, 3 шт.",p:5990,imgs:["img/16-1.jpg","img/16-2.jpg"],c:"зелёный",k:"Бельё",url:"https://lacoste.ru/catalog/nizhnee_bele_i_shorty_muzhchiny/bazovyy_komplekt_muzhskikh_odnotonnykh_trusov_bokserov_iz_elastichnogo_khlopkovogo_trikotazha_3_sht__color_VBC/",note:"Размер L. Зелёный комплект (3 оттенка зелёного), 95% хлопок, 5% эластан",taken:false},
+  {t:"Футболка Lacoste хлопковая, чёрная",p:8990,imgs:["img/17-1.jpg","img/17-2.jpg","img/17-3.jpg","img/17-4.jpg","img/17-5.jpg","img/17-6.jpg"],c:"чёрный",k:"Футболки",url:"https://lacoste.ru/catalog/futbolki-muzhchiny/muzhskaya_khlopkovaya_futbolka_lacoste_s_korotkim_rukavom_color_031/",note:"Размер L (у Lacoste 5-L). Чёрная, 100% хлопок 180 г/м², классический крой",taken:false},
+  {t:"Футболка Lacoste свободного кроя",p:6993,imgs:["img/18-1.jpg","img/18-2.jpg","img/18-3.jpg","img/18-4.jpg","img/18-5.jpg","img/18-6.jpg"],c:"голубой",k:"Футболки",url:"https://lacoste.ru/catalog/futbolki-muzhchiny/futbolka_lacoste_uniseks_svobodnogo_kroya_iz_organicheskogo_khlopka_color_HBP/",note:"Размер L (у Lacoste 5-L). Голубая, органический хлопок, свободный крой",taken:false},
+  {t:"Футболка Lacoste унисекс, варёная",p:6993,imgs:["img/19-1.jpg","img/19-2.jpg","img/19-3.jpg","img/19-4.jpg","img/19-5.jpg","img/19-6.jpg"],c:"чёрный",k:"Футболки",url:"https://lacoste.ru/catalog/futbolki-muzhchiny/khlopkovaya_futbolka_lacoste_uniseks_color_031_1/",note:"Размер L (у Lacoste 5-L). Чёрная с эффектом стирки, плотный органический хлопок, оверсайз",taken:false},
+  {t:"Футболка Lacoste хлопковая, голубая",p:7192,imgs:["img/20-1.jpg","img/20-2.jpg","img/20-3.jpg","img/20-4.jpg","img/20-5.jpg","img/20-6.jpg"],c:"голубой",k:"Футболки",url:"https://lacoste.ru/catalog/futbolki-muzhchiny/muzhskaya_khlopkovaya_futbolka_lacoste_s_korotkim_rukavom_color_T01/",note:"Размер L (у Lacoste 5-L). Голубая, 100% хлопок, классический крой",taken:false},
+  {t:"Рубашка Lacoste в полоску",p:12586,imgs:["img/21-1.jpg","img/21-2.jpg","img/21-3.jpg","img/21-4.jpg","img/21-5.jpg","img/21-6.jpg"],c:"голубой",k:"Рубашки",url:"https://lacoste.ru/catalog/rubashki-muzhchiny/muzhskaya_rubashka_lacoste_color_E7B/",note:"Размер L. Бело-голубая полоска, 100% органический хлопок, воротник на пуговицах, нагрудный карман",taken:false},
+  {t:"Льняная рубашка Lacoste в полоску",p:13986,imgs:["img/22-1.jpg","img/22-2.jpg","img/22-3.jpg","img/22-4.jpg","img/22-5.jpg","img/22-6.jpg"],c:"голубой",k:"Рубашки",url:"https://lacoste.ru/catalog/rubashki-muzhchiny/muzhskaya_lnyanaya_rubashka_lacoste_v_polosku_color_E7B/",note:"Размер L. Голубая полоска, 100% лён, классический прямой крой",taken:false},
+  {t:"Свитшот Lacoste на молнии, голубой",p:14693,imgs:["img/23-1.jpg","img/23-2.jpg","img/23-3.jpg","img/23-4.jpg","img/23-5.jpg","img/23-6.jpg"],c:"голубой",k:"Свитеры и свитшоты",url:"https://lacoste.ru/catalog/tolstovki-muzhchiny/khlopkovyy_svitshot_lacoste_uniseks_svobodnogo_kroya_iz_plotnogo_flisa_s_zastezhkoy_molniey_na_vorot_color_HBP/",note:"Размер L. Голубой, плотный флис из органического хлопка, свободный крой, молния на воротнике. Унисекс",taken:false},
+  {t:"Свитшот Lacoste на молнии, молочный",p:14693,imgs:["img/24-1.jpg","img/24-2.jpg","img/24-3.jpg","img/24-4.jpg","img/24-5.jpg","img/24-6.jpg"],c:"белый",k:"Свитеры и свитшоты",url:"https://lacoste.ru/catalog/tolstovki-muzhchiny/khlopkovyy_svitshot_lacoste_uniseks_svobodnogo_kroya_iz_plotnogo_flisa_s_zastezhkoy_molniey_na_vorot_color_70V/",note:"Размер L. Молочный, плотный флис из органического хлопка, свободный крой, молния на воротнике. Унисекс",taken:false},
+  {t:"Свитер Lacoste с косами, шерстяной",p:16792,imgs:["img/25-1.jpg","img/25-2.jpg","img/25-3.jpg","img/25-4.jpg","img/25-5.jpg","img/25-6.jpg"],c:"белый",k:"Свитеры и свитшоты",url:"https://lacoste.ru/catalog/svitery-muzhchiny/muzhskoy_sherstyanoy_sviter_lacoste_s_kruglym_vyrezom_color_XFJ/",note:"Размер L (у Lacoste 5-L). Белый, 100% овечья шерсть, вязка косами, круглый вырез",taken:false},
+  {t:"Свитер Lacoste на молнии, зелёный",p:16792,imgs:["img/26-1.jpg","img/26-2.jpg","img/26-3.jpg","img/26-4.jpg","img/26-5.jpg","img/26-6.jpg"],c:"зелёный",k:"Свитеры и свитшоты",url:"https://lacoste.ru/catalog/svitery-muzhchiny/muzhskoy_sherstyanoy_sviter_lacoste_na_molnii_s_vysokim_vorotom_color_YZP/",note:"Размер L (у Lacoste 5-L). Тёмно-зелёный, 100% овечья шерсть, воротник-стойка на молнии, классический крой",taken:false},
+  {t:"Свитер Lacoste меланжевый, зелёный",p:17493,imgs:["img/27-1.jpg","img/27-2.jpg","img/27-3.jpg","img/27-4.jpg","img/27-5.jpg","img/27-6.jpg"],c:"зелёный",k:"Свитеры и свитшоты",url:"https://lacoste.ru/catalog/svitery-muzhchiny/muzhskoy_sviter_lacoste_color_UHF/",note:"Размер L (у Lacoste 5-L). Тёмно-зелёный меланж, 77% шерсть, 23% полиамид, круглый вырез, рукав реглан",taken:false},
+  {t:"Свитер-поло Lacoste шерстяной, бордовый",p:19192,imgs:["img/28-1.jpg","img/28-2.jpg","img/28-3.jpg","img/28-4.jpg","img/28-5.jpg","img/28-6.jpg"],c:"бордовый",k:"Свитеры и свитшоты",url:"https://lacoste.ru/catalog/svitery-muzhchiny/muzhskoy_sviter_lacoste_iz_shersti_s_vorotnikom_polo_color_3KE/",note:"Размер L (у Lacoste 5-L). Бордовый, 100% шерсть, воротник-поло, классический крой, свободные рукава",taken:false},
+  {t:"Утеплённая вельветовая рубашка Lacoste",p:22392,imgs:["img/29-1.jpg","img/29-2.jpg","img/29-3.jpg","img/29-4.jpg","img/29-5.jpg","img/29-6.jpg"],c:"чёрный",k:"Рубашки",url:"https://lacoste.ru/catalog/rubashki-muzhchiny/muzhskaya_uteplennaya_velvetovaya_oversayz_rubashka_lacoste_color_031/",note:"Размер L. Чёрная, вельвет из органического хлопка, лёгкий утеплитель, оверсайз, застёжка на кнопки",taken:false},
+  {t:"Ветровка Lacoste, бежевая",p:23988,imgs:["img/30-1.jpg","img/30-2.jpg","img/30-3.jpg","img/30-4.jpg","img/30-5.jpg","img/30-6.jpg"],c:"бежевый",k:"Верхняя одежда",url:"https://lacoste.ru/catalog/verkhnyaya-odezhda-muzhchiny/muzhskaya_vetrovka_lacoste_color_02S/",note:"Размер L. Бежевая, 65% полиэстер, 35% хлопок, воротник-стойка, молния, складывается в карман",taken:false},
+  {t:"Кеды Lacoste Club-Low 125",p:11886,imgs:["img/31-1.jpg","img/31-2.jpg","img/31-3.jpg","img/31-4.jpg","img/31-5.jpg","img/31-6.jpg"],c:"белый",k:"Обувь",url:"https://lacoste.ru/catalog/kedy-obuv-muzhchiny/muzhskie_kedy_lacoste_club_low_125_4_sma_color_5T9/",note:"Размер 43. Белые с синей полосой на подошве, сетка и замша, подошва резина и EVA",taken:false}
+];
+const TG="manshtuk";
+const COLORS={"чёрный":"#111","белый":"#f4f1e8","серый":"#8a8a8a","бежевый":"#d6c09a","коричневый":"#7a4f2e","бордовый":"#6b1f2e","красный":"#c62828","зелёный":"#1f5a3a","голубой":"#9cc3ee","синий":"#1d3b6e"};
+const CORDER=Object.keys(COLORS);
+const TORDER=["Футболки","Рубашки","Свитеры и свитшоты","Верхняя одежда","Брюки и шорты","Обувь","Бельё","Аксессуары","Парфюм","Спортпит","Другое"];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+const rub=n=>n?new Intl.NumberFormat("ru-RU").format(n)+" ₽":"Цена по ссылке";
+const lockSvg='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>';
+const gal=(it,big)=>{
+  const im=it.imgs||[];
+  if(!im.length)return esc((it.t[0]||"?").toUpperCase());
+  const many=im.length>1;
+  return `<div class="gal">${im.map((src,n)=>`<img src="${esc(src)}" alt="${esc(it.t)}, фото ${n+1}" loading="${big||n?"lazy":"eager"}" draggable="false">`).join("")}</div>`+
+    (many?`<button class="nav l" data-d="-1" aria-label="Предыдущее фото" tabindex="${big?0:-1}">‹</button><button class="nav r" data-d="1" aria-label="Следующее фото" tabindex="${big?0:-1}">›</button><div class="dots">${im.map((_,n)=>`<i class="${n?"":"on"}"></i>`).join("")}</div>`:"");
+};
+const lock=it=>it.taken?`<div class="lock">${lockSvg}Этот подарок уже дарят</div>`:"";
+const go=(ph,d)=>{const g=ph.querySelector(".gal");if(!g)return;const n=g.children.length,w=g.clientWidth,cur=Math.round(g.scrollLeft/w);g.scrollTo({left:((cur+d+n)%n)*w,behavior:"smooth"})};
+const syncDots=g=>{const ds=g.parentNode.querySelectorAll(".dots i");if(!ds.length)return;const cur=Math.round(g.scrollLeft/g.clientWidth);ds.forEach((x,n)=>x.classList.toggle("on",n===cur))};
+document.addEventListener("scroll",e=>{if(e.target.classList?.contains("gal"))syncDots(e.target)},true);
+let f="all",s="def";
+const grid=document.getElementById("grid");
+const card=it=>`<div class="card" role="button" tabindex="0" data-i="${it.i}">
+    <div class="ph">${gal(it)}${lock(it)}</div>
+    <div class="meta"><div class="name">${esc(it.t)}</div><div class="price">${rub(it.p)}</div></div></div>`;
+function render(){
+  let L=ITEMS.map((it,i)=>({...it,i}));
+  if(f==="free")L=L.filter(x=>!x.taken);
+  if(f==="taken")L=L.filter(x=>x.taken);
+  if(s==="up")L.sort((a,b)=>(a.p||0)-(b.p||0));
+  if(s==="down")L.sort((a,b)=>(b.p||0)-(a.p||0));
+  document.getElementById("cnt").textContent=ITEMS.length;
+  document.getElementById("sample").style.display="none";
+  if(!L.length){grid.innerHTML=`<div class="empty">Здесь пока пусто</div>`;return}
+  if(s==="color"||s==="type"){
+    const key=s==="color"?(x=>x.c||""):(x=>x.k||"Другое");
+    const ord=s==="color"?[...CORDER,""]:TORDER;
+    const groups=ord.map(g=>[g,L.filter(x=>key(x)===g)]).filter(([,a])=>a.length);
+    grid.innerHTML=groups.map(([g,a])=>`<h3 class="grp">${s==="color"&&g?`<span class="sw" style="background:${COLORS[g]}"></span>`:""}${esc(g?g[0].toUpperCase()+g.slice(1):"Без цвета")}<small>${a.length}</small></h3>`+a.map(card).join("")).join("");
+  }else grid.innerHTML=L.map(card).join("");
+}
+const dlg=document.getElementById("dlg"),dph=document.getElementById("dph");
+function open(i){
+  const it=ITEMS[i];
+  dph.querySelectorAll(":scope > :not(.x)").forEach(n=>n.remove());
+  dph.insertAdjacentHTML("beforeend",gal(it,1)+lock(it));
+  document.getElementById("dt").textContent=it.t;
+  document.getElementById("dp").textContent=rub(it.p);
+  document.getElementById("dn").textContent=it.note||"";
+  const msg=`Привет! Хочу подарить тебе «${it.t}» из вишлиста 🎁 Забронируй его за мной`;
+  let a="";
+  if(/^https:\/\//.test(it.url))a+=`<a class="pill" href="${esc(it.url)}" target="_blank" rel="noopener">Где купить</a>`;
+  a+=it.taken?`<button class="pill" disabled style="opacity:.5">Уже забронировано</button>`
+    :`<a class="pill blue" href="https://t.me/${TG}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">Забронировать подарок</a>`;
+  document.getElementById("da").innerHTML=a;
+  dlg.classList.add("on");document.getElementById("close").focus();
+}
+const shut=()=>dlg.classList.remove("on");
+grid.addEventListener("click",e=>{
+  const n=e.target.closest(".nav");
+  if(n){e.stopPropagation();go(n.closest(".ph"),+n.dataset.d);return}
+  const c=e.target.closest(".card");if(c)open(+c.dataset.i);
+});
+grid.addEventListener("keydown",e=>{
+  const c=e.target.closest(".card");if(!c)return;
+  if(e.key==="Enter"||e.key===" "){e.preventDefault();open(+c.dataset.i)}
+  if(e.key==="ArrowLeft"||e.key==="ArrowRight"){e.preventDefault();go(c.querySelector(".ph"),e.key==="ArrowLeft"?-1:1)}
+});
+dph.addEventListener("click",e=>{const n=e.target.closest(".nav");if(n)go(dph,+n.dataset.d)});
+document.getElementById("close").onclick=shut;
+dlg.addEventListener("click",e=>{if(e.target===dlg)shut()});
+addEventListener("keydown",e=>{
+  if(!dlg.classList.contains("on"))return;
+  if(e.key==="Escape")shut();
+  if(e.key==="ArrowLeft"||e.key==="ArrowRight")go(dph,e.key==="ArrowLeft"?-1:1);
+});
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{f=b.dataset.f;document.querySelectorAll(".tab").forEach(x=>x.setAttribute("aria-pressed",x===b));render()});
+const sortEl=document.getElementById("sort");
+try{const v=localStorage.getItem("wl-sort");if(v&&[...sortEl.options].some(o=>o.value===v)){s=v;sortEl.value=v}}catch(_){}
+sortEl.onchange=e=>{s=e.target.value;try{localStorage.setItem("wl-sort",s)}catch(_){}render()};
+const toast=t=>{const el=document.getElementById("toast");el.textContent=t;el.classList.add("on");setTimeout(()=>el.classList.remove("on"),1800)};
+document.getElementById("share").onclick=async()=>{try{await navigator.clipboard.writeText(location.href);toast("Ссылка скопирована")}catch(_){toast("Скопируй ссылку из адресной строки")}};
+render();
+}
+</script>
+</body>
+</html>
