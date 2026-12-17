@@ -176,7 +176,10 @@ const ITEMS=[
   {t:"Свитер-поло Lacoste шерстяной, бордовый",p:19192,imgs:["img/28-1.jpg","img/28-2.jpg","img/28-3.jpg","img/28-4.jpg","img/28-5.jpg","img/28-6.jpg"],c:"бордовый",k:"Свитеры и свитшоты",url:"https://lacoste.ru/catalog/svitery-muzhchiny/muzhskoy_sviter_lacoste_iz_shersti_s_vorotnikom_polo_color_3KE/",note:"Размер L (у Lacoste 5-L). Бордовый, 100% шерсть, воротник-поло, классический крой, свободные рукава",taken:false},
   {t:"Утеплённая вельветовая рубашка Lacoste",p:22392,imgs:["img/29-1.jpg","img/29-2.jpg","img/29-3.jpg","img/29-4.jpg","img/29-5.jpg","img/29-6.jpg"],c:"чёрный",k:"Рубашки",url:"https://lacoste.ru/catalog/rubashki-muzhchiny/muzhskaya_uteplennaya_velvetovaya_oversayz_rubashka_lacoste_color_031/",note:"Размер L. Чёрная, вельвет из органического хлопка, лёгкий утеплитель, оверсайз, застёжка на кнопки",taken:false},
   {t:"Ветровка Lacoste, бежевая",p:23988,imgs:["img/30-1.jpg","img/30-2.jpg","img/30-3.jpg","img/30-4.jpg","img/30-5.jpg","img/30-6.jpg"],c:"бежевый",k:"Верхняя одежда",url:"https://lacoste.ru/catalog/verkhnyaya-odezhda-muzhchiny/muzhskaya_vetrovka_lacoste_color_02S/",note:"Размер L. Бежевая, 65% полиэстер, 35% хлопок, воротник-стойка, молния, складывается в карман",taken:false},
-  {t:"Кеды Lacoste Club-Low 125",p:11886,imgs:["img/31-1.jpg","img/31-2.jpg","img/31-3.jpg","img/31-4.jpg","img/31-5.jpg","img/31-6.jpg"],c:"белый",k:"Обувь",url:"https://lacoste.ru/catalog/kedy-obuv-muzhchiny/muzhskie_kedy_lacoste_club_low_125_4_sma_color_5T9/",note:"Размер 43. Белые с синей полосой на подошве, сетка и замша, подошва резина и EVA",taken:false}
+  {t:"Кеды Lacoste Club-Low 125",p:11886,imgs:["img/31-1.jpg","img/31-2.jpg","img/31-3.jpg","img/31-4.jpg","img/31-5.jpg","img/31-6.jpg"],c:"белый",k:"Обувь",url:"https://lacoste.ru/catalog/kedy-obuv-muzhchiny/muzhskie_kedy_lacoste_club_low_125_4_sma_color_5T9/",note:"Размер 43. Белые с синей полосой на подошве, сетка и замша, подошва резина и EVA",taken:false},
+  {t:"Кроссовки adidas Samba OG, коричневые",p:0,cny:1663,imgs:["img/32-1.jpg"],c:"коричневый",k:"Обувь",url:"https://dw4.co/t/A/HnnhkbY1q",note:"Размер 43⅓ (43-го нет в наличии). Унисекс, коричневая замша, кремовые полоски. Poizon, цена в юанях без доставки",taken:false},
+  {t:"Кеды adidas Gazelle Indoor, голубые",p:0,cny:377,imgs:["img/33-1.jpg"],c:"голубой",k:"Обувь",url:"https://dw4.co/t/A/HnnhOGSVS",note:"Размер 42⅔: модель большемерит на размер, поэтому на размер меньше обычного 43. Голубая замша, белые полоски, светлая подошва. Poizon, цена в юанях без доставки",taken:false},
+  {t:"Кроссовки PUMA Speedcat, коричневые",p:0,cny:1087,imgs:["img/34-1.jpg"],c:"коричневый",k:"Обувь",url:"https://dw4.co/t/A/Hnni9rU3Z",note:"Размер 43. Унисекс, тёмно-коричневая замша, кремовая полоса, тонкая гоночная подошва. Poizon, цена в юанях без доставки",taken:false}
 ];
 const TG="manshtuk";
 const COLORS={"чёрный":"#111","белый":"#f4f1e8","серый":"#8a8a8a","бежевый":"#d6c09a","коричневый":"#7a4f2e","бордовый":"#6b1f2e","красный":"#c62828","зелёный":"#1f5a3a","голубой":"#9cc3ee","синий":"#1d3b6e"};
@@ -184,6 +187,10 @@ const CORDER=Object.keys(COLORS);
 const TORDER=["Футболки","Рубашки","Свитеры и свитшоты","Верхняя одежда","Брюки и шорты","Обувь","Бельё","Аксессуары","Парфюм","Спортпит","Другое"];
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
 const rub=n=>n?new Intl.NumberFormat("ru-RU").format(n)+" ₽":"Цена по ссылке";
+// Цены с Poizon хранятся в юанях (cny); рубли — примерно, по курсу CNY_RATE
+const CNY_RATE=12.2;
+ITEMS.forEach(it=>{if(it.cny)it.p=Math.round(it.cny*CNY_RATE/100)*100});
+const price=it=>it.cny?"≈ "+rub(it.p)+" · ¥"+new Intl.NumberFormat("ru-RU").format(it.cny):rub(it.p);
 const lockSvg='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>';
 const gal=(it,big)=>{
   const im=it.imgs||[];
@@ -200,7 +207,7 @@ let f="all",s="def";
 const grid=document.getElementById("grid");
 const card=it=>`<div class="card" role="button" tabindex="0" data-i="${it.i}">
     <div class="ph">${gal(it)}${lock(it)}</div>
-    <div class="meta"><div class="name">${esc(it.t)}</div><div class="price">${rub(it.p)}</div></div></div>`;
+    <div class="meta"><div class="name">${esc(it.t)}</div><div class="price">${price(it)}</div></div></div>`;
 function render(){
   let L=ITEMS.map((it,i)=>({...it,i}));
   if(f==="free")L=L.filter(x=>!x.taken);
@@ -223,7 +230,7 @@ function open(i){
   dph.querySelectorAll(":scope > :not(.x)").forEach(n=>n.remove());
   dph.insertAdjacentHTML("beforeend",gal(it,1)+lock(it));
   document.getElementById("dt").textContent=it.t;
-  document.getElementById("dp").textContent=rub(it.p);
+  document.getElementById("dp").textContent=price(it);
   document.getElementById("dn").textContent=it.note||"";
   const msg=`Привет! Хочу подарить тебе «${it.t}» из вишлиста 🎁 Забронируй его за мной`;
   let a="";
