@@ -102,6 +102,12 @@ select{font:inherit;font-weight:700;min-height:44px;padding:0 14px;border-radius
       <button class="tab" data-f="all" aria-pressed="true">Все</button>
       <button class="tab" data-f="free" aria-pressed="false">Свободные</button>
       <button class="tab" data-f="taken" aria-pressed="false">Уже дарят</button>
+      <select id="sort" aria-label="Сортировка">
+        <option value="type">По типу</option>
+        <option value="color">По цвету</option>
+        <option value="up">Сначала дешевле</option>
+        <option value="down">Сначала дороже</option>
+      </select>
     </div>
   </div>
   <p class="note" id="sample">Примеры карточек — заменю на твои товары</p>
@@ -225,7 +231,7 @@ const lock=it=>it.taken?`<div class="lock">${lockSvg}Этот подарок у�
 const go=(ph,d)=>{const g=ph.querySelector(".gal");if(!g)return;const n=g.children.length,w=g.clientWidth,cur=Math.round(g.scrollLeft/w);g.scrollTo({left:((cur+d+n)%n)*w,behavior:"smooth"})};
 const syncDots=g=>{const ds=g.parentNode.querySelectorAll(".dots i");if(!ds.length)return;const cur=Math.round(g.scrollLeft/g.clientWidth);ds.forEach((x,n)=>x.classList.toggle("on",n===cur))};
 document.addEventListener("scroll",e=>{if(e.target.classList?.contains("gal"))syncDots(e.target)},true);
-let f="all",s="def";
+let f="all",s="type";
 const grid=document.getElementById("grid");
 const card=it=>`<div class="card" role="button" tabindex="0" data-i="${it.i}">
     <div class="ph">${gal(it)}${lock(it)}</div>
@@ -282,6 +288,9 @@ addEventListener("keydown",e=>{
   if(e.key==="ArrowLeft"||e.key==="ArrowRight")go(dph,e.key==="ArrowLeft"?-1:1);
 });
 document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{f=b.dataset.f;document.querySelectorAll(".tab").forEach(x=>x.setAttribute("aria-pressed",x===b));render()});
+const sortEl=document.getElementById("sort");
+try{const v=localStorage.getItem("wl-sort");if(v&&[...sortEl.options].some(o=>o.value===v)){s=v;sortEl.value=v}}catch(_){}
+sortEl.onchange=e=>{s=e.target.value;try{localStorage.setItem("wl-sort",s)}catch(_){}render()};
 const toast=t=>{const el=document.getElementById("toast");el.textContent=t;el.classList.add("on");setTimeout(()=>el.classList.remove("on"),1800)};
 document.getElementById("share").onclick=async()=>{try{await navigator.clipboard.writeText(location.href);toast("Ссылка скопирована")}catch(_){toast("Скопируй ссылку из адресной строки")}};
 render();
